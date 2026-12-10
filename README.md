@@ -18,6 +18,14 @@ Un compilador DSL multi-target escrito en Rust, compila scripts en formato .tas 
 cargo build --release
 ```
 
+## Testeo
+
+(22 tests de parsing, visualization, errores y ejemplos validos, y los backends):
+
+```bash
+cargo test
+```
+
 ## Como usar
 
 Utiliza la consola para pasar el formato .tas al formato deseado:
