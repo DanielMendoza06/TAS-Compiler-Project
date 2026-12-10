@@ -1,0 +1,17 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Compiled TAS movie outputs
+*.bk2
+*.dtm
+*.fm2
+*.m64
+*.lmp
+*.ltm
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

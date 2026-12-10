@@ -1,0 +1,16 @@
+[package]
+name = "tas-compiler"
+version = "0.1.0"
+edition = "2021"
+description = "Multi-target Domain-Specific Language (DSL) compiler for Tool-Assisted Speedruns"
+
+[dependencies]
+anyhow = "1.0"
+bitflags = "2.5"
+byteorder = "1.5"
+clap = { version = "4.5", features = ["derive"] }
+flate2 = "1.0"
+pest = "2.7"
+pest_derive = "2.7"
+tar = "0.4"
+zip = "2.2"
