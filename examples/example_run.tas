@@ -1,0 +1,15 @@
+// Demonstrates loops, console inputs, and Doom movement lowering
+hold(START, 2);
+wait(15);
+
+repeat(3) {
+    hold(RIGHT, A, 10);
+    hold(RIGHT, 5);
+}
+
+// Analog stick y Doom
+stick(127, 0, 20);
+sr50(RIGHT, 35);
+turn(-32, 4);
+hold(USE, 2);
+hold(FIRE, 5);

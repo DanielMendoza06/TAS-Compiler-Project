@@ -1,0 +1,3 @@
+// Syntax Error Example: Negative frame count is rejected by the PEG grammar
+hold(A, 5);
+wait(-10);
