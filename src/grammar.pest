@@ -1,0 +1,30 @@
+// ============================================================================
+// Grammar (PEG)
+// Reference: Pest Parser Generator (https://pest.rs)
+// ============================================================================
+
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
+COMMENT    = _{ "//" ~ (!"\n" ~ ANY)* }
+
+program     = { SOI ~ statement* ~ EOI }
+statement   = { hold_stmt | wait_stmt | repeat_stmt | sr50_stmt | turn_stmt | stick_stmt }
+
+hold_stmt   = { "hold" ~ "(" ~ button_list ~ "," ~ number ~ ")" ~ ";" }
+wait_stmt   = { "wait" ~ "(" ~ number ~ ")" ~ ";" }
+repeat_stmt = { "repeat" ~ "(" ~ number ~ ")" ~ "{" ~ statement* ~ "}" }
+stick_stmt  = { "stick" ~ "(" ~ signed_number ~ "," ~ signed_number ~ "," ~ number ~ ")" ~ ";" }
+
+// Doom stuff
+sr50_stmt   = { "sr50" ~ "(" ~ direction ~ "," ~ number ~ ")" ~ ";" }
+turn_stmt   = { "turn" ~ "(" ~ signed_number ~ "," ~ number ~ ")" ~ ";" }
+
+direction     = { "LEFT" | "RIGHT" }
+button_list   = { button ~ ("," ~ button)* }
+button        = {
+    "UP" | "DOWN" | "LEFT" | "RIGHT"
+    | "A" | "B" | "X" | "Y" | "Z"
+    | "L" | "R" | "START" | "SELECT"
+    | "FIRE" | "USE"
+}
+number        = @{ ASCII_DIGIT+ }
+signed_number = @{ "-"? ~ ASCII_DIGIT+ }
