@@ -26,6 +26,11 @@ Utiliza la consola para pasar el formato .tas al formato deseado:
 cargo run -- examples/example_run.tas --target bk2 --output run.bk2
 cargo run -- examples/example_run.tas --target dtm --output run.dtm
 cargo run -- examples/example_run.tas --target lmp --output run.lmp
+cargo run -- examples/nes_platformer.tas --target fm2 --output nes.fm2 --dump-phases
+cargo run -- examples/console_3d_analog.tas --target dtm --output gc.dtm --dump-phases
+cargo run -- examples/console_3d_analog.tas --target m64 --output n64.m64
+cargo run -- examples/doom_e1m1.tas --target lmp --output e1m1.lmp --dump-phases
+cargo run -- examples/edge_cases.tas --target ltm --output edge.ltm --dump-phases
 ```
 
 ### Demo y Debugging
@@ -36,25 +41,30 @@ Utiliza el parametro `--dump-phases` para ver el parse tree generado por Pest, e
 cargo run -- examples/example_run.tas --target lmp --output run.lmp --dump-phases
 ```
 
-Añade `--full-ir` junto con `--dump-phases` to print every frame para imprimir cada fotograma en la tabla de representación intermedia.
+Añade `--full-ir` junto con `--dump-phases` para imprimir cada fotograma en la tabla de representación intermedia.
 
 ### Demostración de Errores
 
-**Error Semantico (SOCD hardware constraint violation):**
+**Error Semantico**
 ```bash
 cargo run -- examples/error_socd.tas --target bk2 --output bad.bk2
+cargo run -- examples/error_socd_vertical.tas --target bk2 --output err.bk2
+cargo run -- examples/error_socd_nested.tas --target bk2 --output err.bk2
 ```
-
-**Error de Sintaxis (fotogramas negativos):**
+**Error Hardware**
 ```bash
-cargo run -- examples/error_syntax.tas --target bk2 --output bad.bk2
+cargo run -- examples/error_stick_bounds.tas --target dtm --output err.dtm
+cargo run -- examples/error_turn_bounds.tas --target lmp --output err.lmp
 ```
 
-## Testeo
-
+**Error de Sintaxis **
 ```bash
-cargo test
+cargo run -- examples/error_syntax.tas --target bk2 --output err.bk2
+cargo run -- examples/error_unknown_button.tas --target fm2 --output err.fm2
+cargo run -- examples/error_sr50_direction.tas --target lmp --output err.lmp
+cargo run -- examples/error_unclosed_block.tas --target bk2 --output err.bk2
 ```
+
 
 ## Sintaxis del Lenguaje 
 
@@ -66,7 +76,7 @@ hold(RIGHT, A, 10);
 // Neutro por N fotogramas
 wait(15);
 
-// Compile-time nested loop unrolling
+// loops
 repeat(3) {
     hold(RIGHT, A, 10);
     hold(RIGHT, 5);
