@@ -1,5 +1,4 @@
-//! BizHawk (`.bk2`) ZIP archive 
-
+//! BizHawk (`.bk2`) ZIP archive backend
 
 use crate::backends::TasBackend;
 use crate::ir::{Buttons, FrameState};
@@ -28,9 +27,7 @@ impl TasBackend for Bk2Backend {
 
         let mut log = String::with_capacity(timeline.len() * 18 + 128);
         log.push_str(
-            "[Input]
-LogKey:#Reset|Power|#P1 Up|P1 Down|P1 Left|P1 Right|P1 Select|P1 Start|P1 B|P1 A|
-",
+            "[Input]\nLogKey:#Reset|Power|#P1 Up|P1 Down|P1 Left|P1 Right|P1 Select|P1 Start|P1 B|P1 A|\n",
         );
         for f in timeline {
             log.push_str("|..|");
@@ -42,11 +39,9 @@ LogKey:#Reset|Power|#P1 Up|P1 Down|P1 Left|P1 Right|P1 Select|P1 Start|P1 B|P1 A
             log.push(if f.buttons.contains(Buttons::START) { 'S' } else { '.' });
             log.push(if f.buttons.contains(Buttons::B) { 'B' } else { '.' });
             log.push(if f.buttons.contains(Buttons::A) { 'A' } else { '.' });
-            log.push_str("|
-");
+            log.push_str("|\n");
         }
-        log.push_str("[/Input]
-");
+        log.push_str("[/Input]\n");
 
         let mut zip = ZipWriter::new(File::create(output_path)?);
         let opts =
@@ -56,7 +51,7 @@ LogKey:#Reset|Power|#P1 Up|P1 Down|P1 Left|P1 Right|P1 Select|P1 Start|P1 B|P1 A
         zip.start_file("Input Log.txt", opts)?;
         zip.write_all(log.as_bytes())?;
         zip.start_file("SyncSettings.json", opts)?;
-        zip.write_all(b"{"o":{}}")?;
+        zip.write_all(b"{\"o\":{}}")?;
         zip.finish()?;
         Ok(())
     }
