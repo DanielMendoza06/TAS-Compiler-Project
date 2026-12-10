@@ -1,0 +1,17 @@
+// Doom E1M1 Opening: SR50 straferunning, yaw turns, door use, and firing (149 tics)
+sr50(LEFT, 25);
+turn(16, 4);
+sr50(RIGHT, 35);
+
+// Open door and clear hallway with burst fire
+hold(USE, 2);
+wait(8);
+repeat(3) {
+    hold(FIRE, 4);
+    wait(6);
+}
+
+// Sharp left turn and sprint to exit
+turn(-48, 3);
+sr50(LEFT, 40);
+hold(USE, 2);

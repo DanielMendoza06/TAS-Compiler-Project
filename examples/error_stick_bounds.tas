@@ -1,0 +1,2 @@
+// Hardware Range Error Example: Analog X value 200 exceeds signed i8 max (127)
+stick(200, 0, 10);

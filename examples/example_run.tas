@@ -1,4 +1,4 @@
-// Demonstrates loops, console inputs, and Doom movement lowering
+// Example TAS Script: Demonstrates loops, console inputs, and Doom movement lowering
 hold(START, 2);
 wait(15);
 
@@ -7,7 +7,7 @@ repeat(3) {
     hold(RIGHT, 5);
 }
 
-// Analog stick y Doom
+// Analog stick & Doom-specific syntactic sugar
 stick(127, 0, 20);
 sr50(RIGHT, 35);
 turn(-32, 4);

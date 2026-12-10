@@ -1,0 +1,13 @@
+// Valid Edge Cases: Legal diagonals, zero-iteration loops, and exact i8 bounds (16 frames)
+hold(UP, RIGHT, A, B, 5);
+hold(DOWN, LEFT, X, Y, 5);
+
+// Zero-iteration loop and zero-frame wait compile cleanly to 0 frames
+repeat(0) {
+    hold(START, 100);
+}
+wait(0);
+
+// Exact signed 8-bit analog stick bounds (-128 and 127)
+stick(-128, 127, 3);
+stick(127, -128, 3);

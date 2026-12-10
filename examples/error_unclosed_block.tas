@@ -1,0 +1,3 @@
+// Syntax Error Example: Missing closing brace '}' on repeat block
+repeat(2) {
+    hold(A, 5);

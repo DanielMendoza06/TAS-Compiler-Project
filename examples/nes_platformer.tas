@@ -1,0 +1,20 @@
+// NES Platformer Opening: Menu skip + rhythmic running jumps (193 frames)
+wait(30);
+hold(START, 2);
+wait(20);
+
+// Accelerate right and perform 4 rhythmic jumps
+hold(RIGHT, B, 15);
+repeat(4) {
+    hold(RIGHT, B, A, 12);
+    hold(RIGHT, B, 8);
+}
+
+// Nested loop: 2 cycles of short hops + brief pause
+repeat(2) {
+    repeat(3) {
+        hold(RIGHT, A, 4);
+        hold(RIGHT, 2);
+    }
+    wait(5);
+}

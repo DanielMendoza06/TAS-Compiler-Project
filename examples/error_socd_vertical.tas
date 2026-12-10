@@ -1,0 +1,3 @@
+// Semantic Error Example: Simultaneous UP + DOWN D-pad input (SOCD violation)
+hold(START, 2);
+hold(UP, DOWN, 6);

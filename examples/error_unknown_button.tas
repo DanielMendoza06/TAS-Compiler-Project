@@ -1,0 +1,2 @@
+// Lexical/Syntax Error Example: Unrecognized button identifier 'JUMP'
+hold(JUMP, 10);

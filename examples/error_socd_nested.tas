@@ -1,0 +1,7 @@
+// Semantic Error Example: SOCD violation hidden inside nested repeat blocks
+repeat(2) {
+    hold(A, 4);
+    repeat(3) {
+        hold(LEFT, RIGHT, A, 5);
+    }
+}

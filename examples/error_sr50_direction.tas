@@ -1,0 +1,2 @@
+// Syntax Error Example: Invalid sr50 direction 'UP' (only LEFT or RIGHT allowed)
+sr50(UP, 20);
