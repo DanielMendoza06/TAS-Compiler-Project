@@ -57,7 +57,7 @@ cargo run -- examples/error_stick_bounds.tas --target dtm --output err.dtm
 cargo run -- examples/error_turn_bounds.tas --target lmp --output err.lmp
 ```
 
-**Error de Sintaxis **
+**Error de Sintaxis**
 ```bash
 cargo run -- examples/error_syntax.tas --target bk2 --output err.bk2
 cargo run -- examples/error_unknown_button.tas --target fm2 --output err.fm2
